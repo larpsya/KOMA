@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KOMA PCD — Studio Pengolahan Citra Digital</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#mainStage" class="skip-link">Langsung ke area kanvas</a>
+
+  <div class="manga-shell">
+    <!-- HEADER UTAMA -->
+    <header class="topbar">
+      <div class="brand-block">
+        <span class="edition-tag">VOL. 01 · PCD 2026</span>
+        <div class="brand-title-row">
+          <h1 class="brand-title">KOMA PCD</h1>
+          <span class="brand-sub">Studio Pengolahan Citra Digital</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button id="btnThemeToggle" class="btn btn-icon-label" type="button" aria-label="Ganti mode kertas atau tinta gelap" title="Ganti Tema Kertas / Gelap">
+          <span id="themeIcon" aria-hidden="true">◐</span>
+          <span id="themeLabel">Tinta Gelap</span>
+        </button>
+
+        <!-- IDENTITAS MAHASISWA + LOGO DI KANAN ATAS -->
+        <div class="identity-card" aria-label="Identitas Pembuat">
+          <div class="hanko-logo" aria-hidden="true">
+            <img src="assets/logo-koma-pcd.svg" alt="Logo KOMA PCD" width="40" height="40">
+          </div>
+          <div class="identity-text">
+            <span class="identity-name">Muhammad Rasya Fadilah</span>
+            <span class="identity-npm">NPM · <strong>2517051047</strong></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVIGASI BAB / MODUL -->
+    <nav class="chapter-bar" aria-label="Menu Modul Pengolahan Citra">
+      <div class="chapter-group" data-group="color">
+        <button class="chapter-trigger active" type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="menu-color">
+          <span class="chapter-num">01</span>
+          <span class="chapter-label">Konversi Warna</span>
+          <span class="chapter-caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="menu-color" class="chapter-menu" role="menu">
+          <button class="chapter-item active" data-module="color:grayscale" type="button" role="menuitem">
+            <span class="item-code">1.1</span>
+            <span>RGB ke Grayscale</span>
+          </button>
+          <button class="chapter-item" data-module="color:binary" type="button" role="menuitem">
+            <span class="item-code">1.2</span>
+            <span>RGB ke Biner (Thresholding)</span>
+          </button>
+          <button class="chapter-item" data-module="color:hsv" type="button" role="menuitem">
+            <span class="item-code">1.3</span>
+            <span>RGB ke HSV</span>
+          </button>
+          <button class="chapter-item" data-module="color:ycbcr" type="button" role="menuitem">
+            <span class="item-code">1.4</span>
+            <span>RGB ke YCbCr</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="chapter-group" data-group="pixel">
+        <button class="chapter-trigger" type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="menu-pixel">
+          <span class="chapter-num">02</span>
+          <span class="chapter-label">Operasi Piksel</span>
+          <span class="chapter-caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="menu-pixel" class="chapter-menu" role="menu">
+          <button class="chapter-item" data-module="pixel:arithmetic" type="button" role="menuitem">
+            <span class="item-code">2.1</span>
+            <span>Operasi Aritmetika (+ − × ÷)</span>
+          </button>
+          <button class="chapter-item" data-module="pixel:logic" type="button" role="menuitem">
+            <span class="item-code">2.2</span>
+            <span>Operasi Logika (AND, OR, NOT, XOR)</span>
+          </button>
+          <button class="chapter-item" data-module="pixel:intensity" type="button" role="menuitem">
+            <span class="item-code">2.3</span>
+            <span>Operasi Intensitas (Brightness, Contrast, Negative)</span>
+          </button>
+          <button class="chapter-item" data-module="pixel:threshold" type="button" role="menuitem">
+            <span class="item-code">2.4</span>
+            <span>Operasi Ambang (Global &amp; Adaptive)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="chapter-group" data-group="hist">
+        <button class="chapter-trigger" type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="menu-hist">
+          <span class="chapter-num">03</span>
+          <span class="chapter-label">Histogram Citra</span>
+          <span class="chapter-caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="menu-hist" class="chapter-menu" role="menu">
+          <button class="chapter-item" data-module="hist:analysis" type="button" role="menuitem">
+            <span class="item-code">3.1</span>
+            <span>Analisis Histogram (Gray, RGB, Normalisasi)</span>
+          </button>
+          <button class="chapter-item" data-module="hist:stretch" type="button" role="menuitem">
+            <span class="item-code">3.2</span>
+            <span>Histogram Stretching</span>
+          </button>
+          <button class="chapter-item" data-module="hist:match" type="button" role="menuitem">
+            <span class="item-code">3.3</span>
+            <span>Histogram Matching (Specification)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="chapter-group" data-group="geom">
+        <button class="chapter-trigger" type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="menu-geom">
+          <span class="chapter-num">04</span>
+          <span class="chapter-label">Transformasi Geometri</span>
+          <span class="chapter-caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="menu-geom" class="chapter-menu" role="menu">
+          <button class="chapter-item" data-module="geom:translate" type="button" role="menuitem">
+            <span class="item-code">4.1</span>
+            <span>Translasi</span>
+          </button>
+          <button class="chapter-item" data-module="geom:rotate" type="button" role="menuitem">
+            <span class="item-code">4.2</span>
+            <span>Rotasi</span>
+          </button>
+          <button class="chapter-item" data-module="geom:scale" type="button" role="menuitem">
+            <span class="item-code">4.3</span>
+            <span>Scaling</span>
+          </button>
+          <button class="chapter-item" data-module="geom:flip" type="button" role="menuitem">
+            <span class="item-code">4.4</span>
+            <span>Flipping</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="chapter-group" data-group="enhance">
+        <button class="chapter-trigger" type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="menu-enhance">
+          <span class="chapter-num">05</span>
+          <span class="chapter-label">Perbaikan Citra</span>
+          <span class="chapter-caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="menu-enhance" class="chapter-menu" role="menu">
+          <button class="chapter-item" data-module="enhance:sharpen" type="button" role="menuitem">
+            <span class="item-code">5.1</span>
+            <span>Sharpening (Penajaman)</span>
+          </button>
+          <button class="chapter-item" data-module="enhance:smooth" type="button" role="menuitem">
+            <span class="item-code">5.2</span>
+            <span>Smoothing (Penghalusan)</span>
+          </button>
+          <button class="chapter-item" data-module="enhance:compare" type="button" role="menuitem">
+            <span class="item-code">5.3</span>
+            <span>Perbandingan: Sharpening vs Smoothing</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="chapter-group" data-group="compress">
+        <button class="chapter-trigger" type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="menu-compress">
+          <span class="chapter-num">06</span>
+          <span class="chapter-label">Pemampatan Citra</span>
+          <span class="chapter-caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="menu-compress" class="chapter-menu" role="menu">
+          <button class="chapter-item" data-module="compress:quantization" type="button" role="menuitem">
+            <span class="item-code">6.1</span>
+            <span>Quantization (Lossy)</span>
+          </button>
+          <button class="chapter-item" data-module="compress:rle" type="button" role="menuitem">
+            <span class="item-code">6.2</span>
+            <span>Run-Length Encoding / RLE (Lossless)</span>
+          </button>
+          <button class="chapter-item" data-module="compress:compare" type="button" role="menuitem">
+            <span class="item-code">6.3</span>
+            <span>Perbandingan: Quantization vs RLE</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- STRIP SUMBER CITRA -->
+    <section class="source-bar" aria-label="Pengaturan Sumber Citra">
+      <div class="source-samples">
+        <span class="bar-label">SAMPEL:</span>
+        <div id="sampleButtons" class="sample-row"></div>
+      </div>
+
+      <div class="source-actions">
+        <label class="btn btn-accent" for="inputImageA">
+          <span>↑ Citra A</span>
+        </label>
+        <input id="inputImageA" type="file" accept="image/*" hidden>
+
+        <label class="btn btn-paper" for="inputImageB" title="Digunakan untuk Aritmetika, Logika, dan Histogram Matching">
+          <span>↑ Citra B / Ref</span>
+        </label>
+        <input id="inputImageB" type="file" accept="image/*" hidden>
+
+        <button id="btnSwapAB" class="btn btn-paper" type="button" title="Tukar Citra A dan Citra B">⇄ Tukar</button>
+        <button id="btnChainResult" class="btn btn-paper" type="button" title="Jadikan citra hasil saat ini sebagai input Citra A">↳ Hasil→A</button>
+        <button id="btnDownload" class="btn btn-ink" type="button">↓ Unduh PNG</button>
+      </div>
+    </section>
+
+    <!-- AREA KERJA UTAMA -->
+    <main id="mainStage" class="workspace">
+      <!-- PANEL KONTROL KIRI -->
+      <aside class="control-column" aria-label="Panel Kontrol Parameter">
+        <div class="manga-panel control-card">
+          <div class="panel-header-strip">
+            <span id="activeChapterTag" class="chapter-badge">BAB 01</span>
+            <button id="btnResetParams" class="btn-mini" type="button">Reset</button>
+          </div>
+          <h2 id="activeModuleTitle" class="module-heading">RGB ke Grayscale</h2>
+          <p id="activeModuleLead" class="module-lead">Ubah citra berwarna 3 kanal menjadi intensitas keabuan tunggal.</p>
+
+          <div class="ink-divider"></div>
+
+          <div id="controlsContainer" class="controls-body"></div>
+        </div>
+
+        <!-- PANEL INFO CITRA AKTIF -->
+        <div class="manga-panel meta-card">
+          <div class="panel-header-strip compact">
+            <span class="chapter-badge alt">STATUS KANVAS</span>
+            <span id="renderTimeBadge" class="mono-pill">0 ms</span>
+          </div>
+          <dl class="meta-grid">
+            <div>
+              <dt>Citra A</dt>
+              <dd id="metaDimA">—</dd>
+            </div>
+            <div>
+              <dt>Citra B / Ref</dt>
+              <dd id="metaDimB">—</dd>
+            </div>
+            <div>
+              <dt>Output</dt>
+              <dd id="metaDimOut">—</dd>
+            </div>
+            <div>
+              <dt>Mode Proses</dt>
+              <dd id="metaMode">Per-Piksel</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- PANEL BANTU SUB-CITRA B (ditampilkan saat modul memerlukan 2 citra) -->
+        <div id="refPreviewCard" class="manga-panel ref-card hidden">
+          <div class="panel-header-strip compact">
+            <span class="chapter-badge cyan">CITRA B / REF</span>
+            <span id="refNameLabel" class="mono-tiny">Bawaan</span>
+          </div>
+          <div class="ref-canvas-wrap">
+            <canvas id="canvasRefMini" width="240" height="160"></canvas>
+          </div>
+          <div id="refSampleButtons" class="ref-sample-row"></div>
+        </div>
+      </aside>
+
+      <!-- AREA KANVAS & ANALISIS KANAN -->
+      <section class="stage-column" aria-label="Area Kanvas dan Analisis">
+        <!-- TOOLBAR VIEW -->
+        <div class="manga-panel stage-toolbar">
+          <div class="view-tabs" role="tablist" aria-label="Mode Tampilan Kanvas">
+            <button class="view-tab active" data-view="side" type="button" role="tab" aria-selected="true">Berdampingan</button>
+            <button class="view-tab" data-view="split" type="button" role="tab" aria-selected="false">Geser A / B</button>
+            <button class="view-tab" data-view="single" type="button" role="tab" aria-selected="false">Fokus Hasil</button>
+          </div>
+
+          <div class="pixel-inspector" id="pixelInspector" aria-live="polite">
+            <span class="inspector-tag">INSPEKTOR</span>
+            <span id="inspectorCoords" class="mono-tiny">Arahkan kursor ke kanvas</span>
+            <span id="inspectorValues" class="mono-tiny strong"></span>
+          </div>
+        </div>
+
+        <!-- GRID KANVAS STANDAR (1 / 2 / 3 PANEL) -->
+        <div id="canvasGrid" class="canvas-grid view-side">
+          <figure id="panelInput" class="manga-panel frame-card">
+            <figcaption class="frame-caption">
+              <span class="frame-badge">PANEL A</span>
+              <span id="captionInput">Citra Asli</span>
+            </figcaption>
+            <div class="canvas-box checker-bg">
+              <canvas id="canvasInput"></canvas>
+            </div>
+          </figure>
+
+          <figure id="panelOutput" class="manga-panel frame-card">
+            <figcaption class="frame-caption">
+              <span id="badgeOutput" class="frame-badge marker">PANEL B</span>
+              <span id="captionOutput">Citra Hasil</span>
+            </figcaption>
+            <div class="canvas-box checker-bg">
+              <canvas id="canvasOutput"></canvas>
+            </div>
+          </figure>
+
+          <figure id="panelOutput2" class="manga-panel frame-card hidden">
+            <figcaption class="frame-caption">
+              <span id="badgeOutput2" class="frame-badge cyan">PANEL C</span>
+              <span id="captionOutput2">Pembanding</span>
+            </figcaption>
+            <div class="canvas-box checker-bg">
+              <canvas id="canvasOutput2"></canvas>
+            </div>
+          </figure>
+        </div>
+
+        <!-- MODE GESER BEFORE / AFTER -->
+        <div id="splitStage" class="manga-panel split-stage hidden">
+          <div class="frame-caption">
+            <span class="frame-badge hanko">SLIDE</span>
+            <span id="splitCaption">Geser garis pemisah untuk membandingkan Sebelum &amp; Sesudah</span>
+            <span id="splitPercent" class="mono-pill">50%</span>
+          </div>
+          <div id="splitViewport" class="split-viewport checker-bg">
+            <canvas id="canvasSplitBefore"></canvas>
+            <div id="splitOverlay" class="split-overlay">
+              <canvas id="canvasSplitAfter"></canvas>
+            </div>
+            <div id="splitHandle" class="split-handle" aria-hidden="true">
+              <span class="handle-knob">⇄</span>
+            </div>
+            <span class="split-tag left">SEBELUM</span>
+            <span class="split-tag right" id="splitRightTag">SESUDAH</span>
+            <input id="splitRange" class="split-range" type="range" min="0" max="100" value="50" aria-label="Posisi pembanding sebelum dan sesudah">
+          </div>
+        </div>
+
+        <!-- KARTU METRIK KUANTITATIF -->
+        <div id="metricsStrip" class="metrics-strip"></div>
+
+        <!-- PANEL VISUALISASI (HISTOGRAM / CHART / KERNEL / RLE STREAM) -->
+        <div id="vizPanel" class="manga-panel viz-panel">
+          <div class="viz-header">
+            <div class="viz-title-wrap">
+              <span id="vizBadge" class="chapter-badge alt">VISUALISASI</span>
+              <h3 id="vizTitle" class="viz-title">Histogram Distribusi Intensitas</h3>
+            </div>
+            <div id="vizToolbar" class="viz-toolbar"></div>
+          </div>
+          <div id="vizContent" class="viz-content">
+            <canvas id="canvasChart" width="900" height="240"></canvas>
+          </div>
+          <div id="vizExtra" class="viz-extra hidden"></div>
+        </div>
+
+        <!-- PANEL TEORI, RUMUS & ANALISIS -->
+        <article id="theoryPanel" class="manga-panel theory-panel">
+          <div class="theory-header">
+            <div class="speech-bubble-tag">CATATAN EDITOR · TEORI &amp; ANALISIS</div>
+            <h3 id="theoryHeading" class="theory-title">Konversi RGB ke Grayscale</h3>
+          </div>
+          <div class="theory-grid">
+            <div class="theory-col">
+              <h4>Konsep &amp; Metode</h4>
+              <p id="theorySummary"></p>
+              <div class="formula-box">
+                <span class="formula-label">RUMUS</span>
+                <pre id="theoryFormula"></pre>
+              </div>
+              <ol id="theorySteps" class="theory-steps"></ol>
+            </div>
+            <div class="theory-col analysis-col">
+              <h4>Analisis Hasil Aktif</h4>
+              <div id="theoryAnalysis" class="analysis-note"></div>
+              <div id="theoryTableWrap" class="theory-table-wrap hidden"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- FOOTER RINGKAS -->
+    <footer class="manga-footer">
+      <span><strong>KOMA PCD</strong> — Studio Pengolahan Citra Digital · Berjalan 100% di Browser (Per-Piksel Canvas API)</span>
+      <span>Muhammad Rasya Fadilah · <strong>2517051047</strong></span>
+    </footer>
+  </div>
+
+  <!-- MODAL NOTIFIKASI RINGKAS -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/samples.js"></script>
+  <script src="js/algorithms.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/theory.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
