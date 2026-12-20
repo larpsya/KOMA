@@ -12,7 +12,7 @@ Aplikasi web **Pengolahan Citra Digital (PCD)** yang berjalan 100% di sisi klien
 
 Aplikasi ini tidak memerlukan instalasi, build, atau backend server:
 
-1. Buka folder `UAS-PCD`.
+1. Buka folder `KOMA`.
 2. Klik dua kali [index.html](index.html) untuk membuka aplikasi di browser modern (Chrome, Edge, Firefox).
 
 ---
